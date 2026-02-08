@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>💖 A Question for You</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.7;
+  z-index: 1;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+/* Main box */
+.box {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  width: 90%;
+  max-width: 420px;
+  z-index: 2;
+}
+
+/* Question */
+.buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 14px 26px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+#yesBtn {
+  background: #ff4d6d;
+  color: white;
+}
+
+#noBtn {
+  background: #ddd;
+  position: relative;
+}
+
+/* Love section */
+#love {
+  display: none;
+  max-height: 85vh;
+  overflow-y: auto;
+  animation: pop 0.6s ease;
+}
+
+#love img {
+  width: 100%;
+  border-radius: 14px;
+  margin: 12px 0;
+}
+
+#letter {
+  white-space: pre-line;
+  margin-top: 15px;
+  min-height: 160px;
+}
+
+@keyframes pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Mobile spacing */
+@media (max-width: 480px) {
+  body {
+    align-items: flex-start;
+    padding-top: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- QUESTION -->
+<div class="box" id="question">
+  <h1>Would you be my babe? 💘</h1>
+  <div class="buttons">
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO 😈</button>
+  </div>
+</div>
+
+<!-- LOVE -->
+<div class="box" id="love">
+  <h1>💖 My Babe 💖</h1>
+
+  <img src="image1.jpg">
+  <img src="image2.jpg">
+
+  <p id="letter"></p>
+</div>
+
+<!-- MUSIC -->
+<audio id="song" src="song.mp3" loop></audio>
+
+<script>
+/* -------- MUSIC: starts on ANY interaction -------- */
+const song = document.getElementById("song");
+let musicStarted = false;
+
+function startMusic() {
+  if (musicStarted) return;
+  musicStarted = true;
+
+  song.volume = 0;
+  song.play().catch(() => {});
+  let v = 0;
+  const fade = setInterval(() => {
+    if (v < 1) {
+      v += 0.05;
+      song.volume = v;
+    } else {
+      clearInterval(fade);
+    }
+  }, 200);
+}
+
+/* Start music on ANY click */
+document.addEventListener("click", startMusic, { once: true });
+
+/* -------- BUTTON LOGIC -------- */
+let yesSize = 18;
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const question = document.getElementById("question");
+const love = document.getElementById("love");
+
+/* NO runs away + YES grows */
+noBtn.onclick = () => {
+  startMusic();
+
+  yesSize += 8;
+  yesBtn.style.fontSize = yesSize + "px";
+
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 200 - 100;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+};
+
+/* YES opens love page */
+yesBtn.onclick = () => {
+  startMusic();
+
+  question.style.display = "none";
+  love.style.display = "block";
+  document.body.style.alignItems = "flex-start";
+  startTyping();
+};
+
+/* -------- TYPEWRITER -------- */
+const text = `From the moment you came into my life,
+everything became brighter.
+
+You are my peace,
+my smile,
+and my favorite person.
+
+I choose you today,
+tomorrow,
+and always 💕`;
+
+const letter = document.getElementById("letter");
+let index = 0;
+
+function startTyping() {
+  if (index < text.length) {
+    letter.innerHTML += text.charAt(index);
+    index++;
+    setTimeout(startTyping, 45);
+  }
+}
+
+/* -------- FLOATING HEARTS -------- */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💕";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 7000);
+}
+
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
